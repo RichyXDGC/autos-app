@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { Heart, Fuel, Calendar, Gauge, ArrowRight } from "lucide-react";
-import { useFavoritos } from "../context/FavoritosContext";
+import { useFavoritos } from "../context/useFavoritos";
 
 
-function AutoCard({ auto, /* P1 */ destacado = false }) {
+function AutoCard({ auto, destacado = false }) {
   const { favoritos, toggleFavorito } = useFavoritos();
   const esFavorito = favoritos.some((a) => a.id === auto.id);
 
@@ -15,11 +15,9 @@ function AutoCard({ auto, /* P1 */ destacado = false }) {
           alt={auto.modelo}
           className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
         />
-        <span className="absolute top-3 left-3 bg-white/90 backdrop-blur text-xs font-semibold px-3 py-1 rounded-full text-slate-700">
-          {auto.tipo}
-        </span>
         <button
           onClick={() => toggleFavorito(auto)}
+          aria-label={esFavorito ? `Quitar ${auto.marca} ${auto.modelo} de favoritos` : `Agregar ${auto.marca} ${auto.modelo} a favoritos`}
           className={`absolute top-3 right-3 p-2 rounded-full backdrop-blur transition-all ${
             esFavorito
               ? "bg-accent-500 text-white scale-110"
@@ -29,20 +27,15 @@ function AutoCard({ auto, /* P1 */ destacado = false }) {
           <Heart size={16} fill={esFavorito ? "currentColor" : "none"} />
         </button>
 
-
-        {/* P1 */}
         {destacado && (
           <span className="absolute top-3 left-3 z-10 bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
             🔥 DESTACADO
-            </span>
-)}
+          </span>
+        )}
 
-<span className="absolute bottom-3 left-3 bg-white/90 backdrop-blur text-xs font-semibold px-3 py-1 rounded-full text-slate-700">
-  {auto.tipo}
-</span>
-
-
-
+        <span className="absolute bottom-3 left-3 bg-white/90 backdrop-blur text-xs font-semibold px-3 py-1 rounded-full text-slate-700">
+          {auto.tipo}
+        </span>
       </div>
 
       <div className="p-5">

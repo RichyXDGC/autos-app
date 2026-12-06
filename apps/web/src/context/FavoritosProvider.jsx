@@ -1,6 +1,5 @@
-import { createContext, useState, useContext } from "react";
-
-const FavoritosContext = createContext();
+import { useState } from "react";
+import { FavoritosContext } from "./useFavoritos";
 
 export function FavoritosProvider({ children }) {
   const [favoritos, setFavoritos] = useState([]);
@@ -18,5 +17,3 @@ export function FavoritosProvider({ children }) {
     </FavoritosContext.Provider>
   );
 }
-
-export const useFavoritos = () => useContext(FavoritosContext);

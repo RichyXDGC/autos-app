@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search } from "lucide-react";
 import AutoCard from "../components/AutoCard";
 import SkeletonCard from "../components/SkeletonCard";
 import { autos } from "../data/autos";
@@ -11,22 +11,13 @@ function Catalogo() {
   const [orden, setOrden] = useState("relevancia");
   const [cargando, setCargando] = useState(true);
 
-
-
-
-  /* P4 */ 
   useEffect(() => {
-    setCargando(true);
     const timer = setTimeout(() => {
       setListaAutos(autos);
       setCargando(false);
     }, 900);
     return () => clearTimeout(timer);
-  }, []);   /* P4 */ 
-
-
-
-  
+  }, []);
 
   const filtrados = useMemo(() => {
     let resultado = listaAutos.filter((a) => {
@@ -96,13 +87,10 @@ function Catalogo() {
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filtrados.map((auto) => (
-            <AutoCard 
-              key={auto.id} 
-              auto={auto} 
-
-
-              /* P1 */
-              destacado={auto.precio > 30000 }/>
+            <AutoCard
+              key={auto.id}
+              auto={auto}
+              destacado={auto.precio > 30000}/>
           ))}
         </div>
       )}

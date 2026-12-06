@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Heart, Fuel, Calendar, Gauge, Phone, MessageCircle } from "lucide-react";
 import { autos } from "../data/autos";
-import { useFavoritos } from "../context/FavoritosContext";
+import { useFavoritos } from "../context/useFavoritos";
 
 function DetalleAuto() {
   const { id } = useParams();

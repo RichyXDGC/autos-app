@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { HeartOff } from "lucide-react";
-import { useFavoritos } from "../context/FavoritosContext";
+import { useFavoritos } from "../context/useFavoritos";
 import AutoCard from "../components/AutoCard";
 
 function Favoritos() {

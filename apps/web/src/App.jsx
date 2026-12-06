@@ -7,7 +7,8 @@ import DetalleAuto from "./pages/DetalleAuto";
 import Contacto from "./pages/Contacto";
 import Favoritos from "./pages/Favoritos";
 import Nosotros from "./pages/Nosotros";
-import { FavoritosProvider, useFavoritos } from "./context/FavoritosContext";
+import { FavoritosProvider } from "./context/FavoritosProvider";
+import { useFavoritos } from "./context/useFavoritos";
 
 function Layout() {
   const { favoritos } = useFavoritos();

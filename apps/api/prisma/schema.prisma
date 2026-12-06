@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Tabla de infraestructura para verificar la conexión y la generación del
+/// cliente Prisma. Los modelos de dominio (User, Vehicle, Lead, etc.) se
+/// definirán en la siguiente etapa, junto con sus migraciones.
+model SystemSetting {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("system_settings")
+}

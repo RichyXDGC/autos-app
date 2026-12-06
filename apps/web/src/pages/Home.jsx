@@ -15,10 +15,12 @@ function Home() {
         <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_30%_20%,white,transparent_40%)]" />
         <div className="relative max-w-7xl mx-auto px-6 py-24 md:py-32 text-center">
           <span className="inline-block bg-white/10 border border-white/20 text-xs font-medium px-4 py-1 rounded-full mb-6 animate-fade-up">
-             Nuevo catálogo 2026
+            Nuevo catálogo 2026
           </span>
           <h1 className="text-4xl md:text-6xl font-extrabold leading-tight animate-fade-up">
-            Encuentra tu auto ideal <span className="bg-gradient-to-r from-brand-300 to-accent-500 bg-clip-text text-transparent">
+            Encuentra tu{" "}
+            <span className="bg-gradient-to-r from-brand-300 to-accent-500 bg-clip-text text-transparent">
+              auto ideal
             </span>
           </h1>
           <p className="mt-6 text-lg text-slate-300 max-w-2xl mx-auto animate-fade-up">
@@ -31,19 +33,12 @@ function Home() {
             <Link to="/contacto" className="bg-white/10 hover:bg-white/20 border border-white/20 px-6 py-3 rounded-xl font-semibold transition-all">
               Contactar ventas
             </Link>
-
-
-             {/* P5 */}
-            <Link to="/nosotros" className="text-brand-600 hover:underline text-sm font-medium">
+            <Link to="/nosotros" className="text-brand-300 hover:text-white hover:underline text-sm font-medium">
               Conoce más sobre nosotros →
-              </Link>
+            </Link>
           </div>
         </div>
       </section>
-      
-
-
-
 
       {/* FEATURES */}
       <section className="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-3 gap-6">
