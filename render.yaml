@@ -1,0 +1,79 @@
+# =============================================================================
+# Render Blueprint — API NestJS (plan gratuito)
+#
+# El frontend se despliega aparte en Vercel (apps/web/vercel.json). Este archivo
+# solo define el servicio web del API. No contiene secretos: las claves con
+# `sync: false` se completan en el panel de Render y nunca se versionan.
+#
+# Uso:
+#   Render Dashboard → New → Blueprint → seleccionar este repositorio.
+#   Render detecta `render.yaml` y crea el servicio `autos-api`.
+# =============================================================================
+services:
+  - type: web
+    name: autos-api
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    # Contexto = raíz del monorepo (workspaces apps/*).
+    rootDir: .
+    # Render define NODE_ENV=production, por lo que `npm ci` omitiría las
+    # devDependencies (incluido @nestjs/cli): se fuerza --include=dev.
+    buildCommand: >-
+      npm ci --include=dev &&
+      npx prisma generate --schema apps/api/prisma/schema.prisma &&
+      npm run build:api
+    # Archivo real compilado por `nest build` (apps/api/dist/main.js).
+    startCommand: node apps/api/dist/main.js
+    healthCheckPath: /api/health
+    envVars:
+      # PORT lo inyecta Render; la API ya lo lee desde ConfigService.
+      - key: NODE_ENV
+        value: production
+      # Origen del frontend en Vercel (ajustar al dominio real).
+      - key: CORS_ORIGIN
+        value: https://autos-app.vercel.app
+      # Cookies: el frontend llama a /api en su propio dominio gracias al
+      # rewrite de Vercel, así que `lax` es suficiente y funciona en Safari/iOS.
+      - key: COOKIE_SAME_SITE
+        value: lax
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: JWT_ACCESS_EXPIRES_IN
+        value: 15m
+      - key: REFRESH_TOKEN_TTL_DAYS
+        value: "7"
+      - key: PASSWORD_RESET_TOKEN_TTL_MINUTES
+        value: "30"
+      - key: AUTH_MAX_LOGIN_ATTEMPTS
+        value: "3"
+      - key: AUTH_LOCK_MINUTES
+        value: "15"
+      # Secretos: se completan en el dashboard, nunca en el repositorio.
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: CAPTCHA_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      # Opcionales (Brevo para correos y Cloudinary para imágenes).
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_FROM_EMAIL
+        sync: false
+      - key: BREVO_FROM_NAME
+        value: AutoMarket
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: autos-app/vehicles

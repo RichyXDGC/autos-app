@@ -1,5 +1,10 @@
 import { Module } from '@nestjs/common';
+import { StatsController } from './stats.controller';
+import { StatsService } from './stats.service';
 
-// Módulo reservado: agregados y series para los gráficos del panel.
-@Module({})
+// Agregados y series para los gráficos del panel administrativo.
+@Module({
+  controllers: [StatsController],
+  providers: [StatsService],
+})
 export class StatsModule {}

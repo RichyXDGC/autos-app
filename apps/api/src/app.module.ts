@@ -1,5 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
+import { PermissionsGuard } from './common/guards/permissions.guard';
+import { RolesGuard } from './common/guards/roles.guard';
 import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { HealthModule } from './modules/health/health.module';
@@ -17,17 +22,31 @@ import { PrismaModule } from './prisma/prisma.module';
       cache: true,
       // En desarrollo el archivo canónico vive en la raíz del monorepo.
       // El API también admite un .env propio para sobreescribir valores.
-      envFilePath: ['.env', '../../.env'],
+      // Los archivos .env.local (generados por Neon) tienen prioridad.
+      envFilePath: ['.env.local', '.env', '../../.env.local', '../../.env'],
     }),
+    ThrottlerModule.forRoot([
+      {
+        name: 'default',
+        ttl: 60_000,
+        limit: 100,
+      },
+    ]),
     PrismaModule,
-    HealthModule,
     AuthModule,
+    HealthModule,
     UsersModule,
     VehiclesModule,
     LeadsModule,
     ReportsModule,
     StatsModule,
     AuditModule,
+  ],
+  providers: [
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: RolesGuard },
+    { provide: APP_GUARD, useClass: PermissionsGuard },
   ],
 })
 export class AppModule {}

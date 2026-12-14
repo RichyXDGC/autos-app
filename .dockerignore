@@ -1,0 +1,50 @@
+# Dependencias
+node_modules
+**/node_modules
+
+# Control de versiones y metadatos
+.git
+.gitignore
+.github
+
+# Artefactos de build
+dist
+**/dist
+build
+**/build
+coverage
+*.tsbuildinfo
+
+# Variables de entorno (nunca dentro de la imagen)
+.env
+.env.*
+**/.env
+**/.env.*
+.neon
+
+# Logs
+logs
+*.log
+
+# Bases de datos locales de Prisma
+apps/api/prisma/*.db
+apps/api/prisma/*.db-journal
+
+# Imágenes subidas en local (se montan como volumen)
+apps/api/uploads
+**/uploads
+
+# Editor
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Documentación y manifiestos que no forman parte del build
+docs
+k8s
+scripts
+
+# Archivos temporales
+tmp
+*.tmp

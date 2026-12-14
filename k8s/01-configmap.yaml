@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: autos-config
+  namespace: autos-app
+  labels:
+    app.kubernetes.io/part-of: autos-app
+data:
+  NODE_ENV: "production"
+  PORT: "3000"
+  CORS_ORIGIN: "http://localhost:30080"
+  AUTH_MAX_LOGIN_ATTEMPTS: "3"
+  AUTH_LOCK_MINUTES: "15"
+  # Destino del proxy inverso de Nginx en el pod web.
+  API_UPSTREAM: "autos-api:3000"

@@ -40,5 +40,12 @@ Thumbs.db
 apps/api/prisma/*.db
 apps/api/prisma/*.db-journal
 
+# Kubernetes: Secret generado localmente con credenciales reales
+k8s/secret.yaml
+
+# Imágenes subidas desde el panel (almacenamiento local)
+apps/api/uploads/
+
 # Vite
 apps/web/.vite/
+.neon

@@ -34,6 +34,20 @@ Monorepo con dos aplicaciones desacopladas:
 - **Base de datos:** PostgreSQL, accedida exclusivamente por el backend mediante Prisma.
 - **Autenticación prevista:** JWT de acceso + refresh token en cookie `httpOnly`.
 
+### Documentación OpenAPI
+
+El backend genera el documento OpenAPI con `@nestjs/swagger` y lo publica en:
+
+- **Swagger UI:** `http://localhost:3000/api/docs`
+- **Scalar API Reference:** `http://localhost:3000/api/reference`
+- **JSON OpenAPI:** `http://localhost:3000/api/docs-json`
+
+Título `AutoMarket API`, versión `1.0` y esquema Bearer JWT (`persistAuthorization`
+activo). Los controladores y DTOs principales llevan `@ApiTags`,
+`@ApiOperation`, `@ApiBearerAuth` y `@ApiProperty`/`@ApiPropertyOptional`. Las
+rutas de documentación se montan fuera del middleware Helmet/CSP para permitir
+la ejecución de sus propios scripts.
+
 ## 3. Decisiones registradas (ADR)
 
 ### ADR-001 — npm workspaces en lugar de un tool de monorepo adicional
@@ -100,7 +114,7 @@ El esquema actual solo define `SystemSetting` como tabla de infraestructura. Los
 ## 6. Seguridad prevista
 
 - Hash de contraseñas con **Argon2id**.
-- CAPTCHA **Cloudflare Turnstile** verificado en el servidor.
+- CAPTCHA **visual propio** (SVG generado en el backend, token HMAC-SHA256 con nonce de un solo uso) validado siempre, también en desarrollo.
 - Bloqueo temporal tras tres intentos fallidos, por usuario e IP.
 - Recuperación de contraseña con token de un solo uso y caducidad.
 - Registro de accesos con usuario, IP, evento, navegador y fecha/hora.

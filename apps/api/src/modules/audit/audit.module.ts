@@ -1,5 +1,11 @@
 import { Module } from '@nestjs/common';
+import { AuditController } from './audit.controller';
+import { AuditService } from './audit.service';
 
-// Módulo reservado: registro de accesos y eventos de auditoría.
-@Module({})
+// Registro de accesos, eventos de seguridad y consulta administrativa.
+@Module({
+  controllers: [AuditController],
+  providers: [AuditService],
+  exports: [AuditService],
+})
 export class AuditModule {}

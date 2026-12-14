@@ -1,5 +1,9 @@
 import { Module } from '@nestjs/common';
+import { AuditModule } from '../audit/audit.module';
+import { UsersController } from './users.controller';
 
-// Módulo reservado: CRUD de usuarios, roles y borrado lógico.
-@Module({})
+@Module({
+  imports: [AuditModule],
+  controllers: [UsersController],
+})
 export class UsersModule {}

@@ -1,0 +1,67 @@
+name: autos-app
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: autos-api:local
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Sobreescrituras para el stack contenerizado.
+      PORT: "3000"
+      CORS_ORIGIN: "http://localhost:8080,http://localhost:5173"
+    ports:
+      - "3000:3000"
+    volumes:
+      # Persistencia de las imágenes locales entre reinicios.
+      - api-uploads:/app/apps/api/uploads
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    networks:
+      - autos-net
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args:
+        VITE_API_URL: /api
+    image: autos-web:local
+    restart: unless-stopped
+    environment:
+      API_UPSTREAM: "api:3000"
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -qO-
+        - "http://127.0.0.1/"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - autos-net
+
+volumes:
+  api-uploads:
+
+networks:
+  autos-net:
+    driver: bridge
